@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📸 استبيان | احصل على دليلك المجاني في التصوير</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#080808; --dark:#101010; --card:#151515;
+  --border:rgba(255,255,255,0.07); --border-g:rgba(212,168,67,0.25);
+  --gold:#d4a843; --gold2:#f0c96a;
+  --white:#f0ece4; --muted:rgba(240,236,228,0.5); --dim:rgba(240,236,228,0.25);
+  --green:#4caf7d; --red:#e05c3a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:100px 24px 70px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 90% 55% at 50% -5%,rgba(212,168,67,0.2) 0%,transparent 60%),var(--black);
+}
+.lens{width:108px;height:108px;border-radius:50%;border:1.5px solid rgba(212,168,67,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 36px;position:relative;animation:spin 20s linear infinite;}
+.lens::before{content:'';position:absolute;inset:12px;border-radius:50%;border:1px dashed rgba(212,168,67,0.18);}
+.lens-inner{font-size:2.5rem;animation:spinR 20s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes spinR{to{transform:rotate(-360deg);}}
+.badge{display:inline-block;background:rgba(212,168,67,0.1);border:1px solid var(--border-g);border-radius:100px;padding:6px 22px;font-size:0.8rem;font-weight:700;color:var(--gold);letter-spacing:1.5px;margin-bottom:26px;animation:fadeUp 0.7s ease both;}
+.hero h1{font-size:clamp(2rem,5.5vw,3.8rem);font-weight:900;line-height:1.2;max-width:800px;animation:fadeUp 0.8s 0.1s ease both;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero-sub{margin:22px auto 0;max-width:560px;font-size:clamp(0.95rem,2vw,1.08rem);color:var(--muted);line-height:1.85;animation:fadeUp 0.9s 0.2s ease both;}
+.hero-sub strong{color:var(--gold2);}
+.gift-box{margin-top:48px;display:flex;gap:18px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid var(--border-g);border-radius:18px;padding:22px 30px;max-width:540px;animation:fadeUp 1s 0.35s ease both;}
+.gb-icon{font-size:2.5rem;flex-shrink:0;}
+.gb-body{text-align:right;}
+.gb-title{font-weight:800;font-size:1rem;color:var(--gold);margin-bottom:4px;}
+.gb-sub{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+.cta-scroll{margin-top:50px;cursor:pointer;color:var(--gold);font-size:0.87rem;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s 0.5s ease both;}
+.arrows{display:flex;flex-direction:column;gap:3px;align-items:center;}
+.arr{width:18px;height:18px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:ab 1.6s ease-in-out infinite;}
+.arr:nth-child(2){animation-delay:.18s;opacity:.5;}
+@keyframes ab{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(5px);}}
+
+.survey{background:var(--dark);padding:80px 24px 100px;}
+.wrap{max-width:660px;margin:0 auto;}
+.sec-tag{display:block;font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.sec-title{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;line-height:1.3;margin-bottom:10px;}
+.sec-sub{font-size:0.93rem;color:var(--muted);line-height:1.8;margin-bottom:42px;}
+
+.prog{margin-bottom:34px;}
+.prog-meta{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--dim);margin-bottom:9px;}
+.prog-meta strong{color:var(--white);}
+.prog-track{background:rgba(255,255,255,0.06);border-radius:100px;height:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s cubic-bezier(.4,0,.2,1);width:0%;}
+
+.step{display:none;}
+.step.active{display:block;animation:sIn .35s ease;}
+@keyframes sIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px 28px;margin-bottom:18px;box-shadow:0 8px 40px rgba(0,0,0,0.5);}
+.qn{font-size:0.7rem;font-weight:700;letter-spacing:2.5px;color:var(--gold);margin-bottom:7px;text-transform:uppercase;}
+.qt{font-size:1.1rem;font-weight:700;line-height:1.5;margin-bottom:20px;}
+.qnote{font-size:0.78rem;color:var(--dim);margin-top:-14px;margin-bottom:16px;}
+
+.choices{display:flex;flex-direction:column;gap:9px;}
+.ch{display:flex;align-items:center;gap:13px;padding:12px 16px;border:1.5px solid rgba(255,255,255,0.07);border-radius:11px;cursor:pointer;transition:all .2s;font-size:0.93rem;color:rgba(240,236,228,0.7);background:rgba(255,255,255,0.02);user-select:none;}
+.ch:hover{border-color:var(--border-g);color:var(--white);background:rgba(212,168,67,0.05);}
+.ch.on{border-color:var(--gold);background:rgba(212,168,67,0.1);color:var(--white);font-weight:600;}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);flex-shrink:0;position:relative;transition:all .18s;}
+.ch.on .dot{border-color:var(--gold);background:var(--gold);}
+.ch.on .dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--card);}
+.box{width:16px;height:16px;border-radius:4px;border:2px solid rgba(255,255,255,0.2);flex-shrink:0;position:relative;transition:all .18s;}
+.ch.on .box{border-color:var(--gold);background:var(--gold);}
+.ch.on .box::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--black);}
+
+.inp{width:100%;padding:13px 15px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.09);border-radius:11px;font-family:'Tajawal',sans-serif;font-size:0.93rem;color:var(--white);outline:none;transition:border-color .2s;margin-top:5px;}
+.inp::placeholder{color:rgba(240,236,228,0.22);}
+.inp:focus{border-color:var(--gold);background:rgba(212,168,67,0.03);}
+textarea.inp{resize:none;}
+.lbl{display:block;font-size:0.83rem;font-weight:600;color:var(--muted);margin-bottom:0;margin-top:14px;}
+.lbl:first-child{margin-top:0;}
+
+.nav{display:flex;gap:11px;margin-top:6px;flex-wrap:wrap;}
+.btn-n{font-family:'Tajawal',sans-serif;font-weight:800;font-size:0.97rem;padding:13px 34px;border-radius:11px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);transition:all .22s;flex:1;}
+.btn-n:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(212,168,67,0.28);}
+.btn-n:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.btn-b{font-family:'Tajawal',sans-serif;font-weight:600;font-size:0.9rem;padding:13px 20px;border-radius:11px;cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,0.09);color:var(--dim);transition:all .2s;}
+.btn-b:hover{border-color:rgba(255,255,255,0.22);color:var(--muted);}
+.err{display:none;font-size:0.8rem;color:var(--red);margin-top:9px;padding:9px 13px;background:rgba(224,92,58,0.07);border-radius:8px;border-right:3px solid var(--red);}
+
+/* Sending overlay */
+.sending-overlay{display:none;position:fixed;inset:0;background:rgba(8,8,8,0.92);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
+.sending-overlay.show{display:flex;}
+.spinner{width:52px;height:52px;border:3px solid rgba(212,168,67,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+.sending-text{color:var(--gold);font-weight:700;font-size:1rem;}
+
+.success{display:none;min-height:100vh;background:var(--black);padding:80px 24px;align-items:center;justify-content:center;flex-direction:column;text-align:center;}
+.success.show{display:flex;animation:fadeUp .6s ease;}
+.burst{font-size:4rem;margin-bottom:26px;animation:pop .6s cubic-bezier(.4,0,.2,1);}
+@keyframes pop{0%{transform:scale(.3) rotate(-15deg);}70%{transform:scale(1.1) rotate(4deg);}100%{transform:scale(1) rotate(0deg);}}
+.s-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.25;margin-bottom:14px;}
+.s-title em{font-style:normal;color:var(--gold);}
+.s-sub{font-size:.97rem;color:var(--muted);max-width:490px;line-height:1.85;margin-bottom:48px;}
+.guide{background:linear-gradient(160deg,#161616,#121212);border:1px solid var(--border-g);border-radius:22px;padding:38px 32px;max-width:520px;width:100%;position:relative;overflow:hidden;margin-bottom:24px;text-align:right;}
+.guide::before{content:'';position:absolute;top:-50px;left:-50px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,0.1),transparent 65%);pointer-events:none;}
+.g-icon{font-size:2.8rem;margin-bottom:16px;}
+.g-title{font-size:1.4rem;font-weight:900;color:var(--gold);margin-bottom:9px;}
+.g-sub{font-size:0.87rem;color:var(--muted);line-height:1.7;margin-bottom:26px;}
+.chs{margin-bottom:28px;}
+.chl{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.86rem;color:rgba(240,236,228,0.68);}
+.chl:last-child{border-bottom:none;}
+.cn{background:rgba(212,168,67,0.13);color:var(--gold);font-weight:900;font-size:0.7rem;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border-g);}
+.btn-dl{width:100%;padding:15px;border-radius:13px;border:none;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:800;font-size:1rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:9px;}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(212,168,67,0.38);}
+.btn-dl.done{background:var(--green);color:#fff;}
+
+footer{background:var(--black);border-top:1px solid var(--border);padding:22px;text-align:center;font-size:0.77rem;color:var(--dim);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:580px){.card{padding:22px 18px;}.guide{padding:26px 20px;}.gift-box{flex-direction:column;text-align:center;}.gb-body{text-align:center;}}
+</style>
+</head>
+<body>
+
+<!-- Sending overlay -->
+<div class="sending-overlay" id="overlay">
+  <div class="spinner"></div>
+  <div class="sending-text">⏳ جاري حفظ إجاباتك...</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="lens"><span class="lens-inner">📷</span></div>
+  <span class="badge">📋 استبيان حصري للمتابعين</span>
+  <h1>دقيقتان من وقتك<br><em>تفتح لك عالم التصوير الاحترافي</em></h1>
+  <p class="hero-sub">أجب على أسئلة سريعة تساعدنا نفهم احتياجاتك الحقيقية كمهتم بالتصوير، وبالمقابل احصل فوراً على <strong>«دليل المصور الذكي» — مجاناً تماماً</strong>.</p>
+  <div class="gift-box">
+    <span class="gb-icon">🎁</span>
+    <div class="gb-body">
+      <div class="gb-title">هديتك فور إكمال الاستبيان</div>
+      <div class="gb-sub">«دليل المصور الذكي» — من أول شاتر حتى الاحترافية الكاملة</div>
+    </div>
+  </div>
+  <div class="cta-scroll" onclick="document.getElementById('fs').scrollIntoView({behavior:'smooth'})">
+    ابدأ الاستبيان الآن
+    <div class="arrows"><div class="arr"></div><div class="arr"></div></div>
+  </div>
+</section>
+
+<!-- SURVEY -->
+<section class="survey" id="fs">
+  <div class="wrap">
+    <span class="sec-tag">الاستبيان</span>
+    <h2 class="sec-title">أسئلة تساعدنا نخدمك أفضل 📸</h2>
+    <p class="sec-sub">إجاباتك تساعدنا نبني لك محتوى ومنتجات تناسبك تماماً. لا يوجد إجابة صح أو غلط!</p>
+    <div class="prog">
+      <div class="prog-meta"><span>التقدم</span><strong id="pt">١ من ١٥</strong></div>
+      <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="step active" id="s1">
+      <div class="card"><div class="qn">السؤال ١</div><div class="qt">ما اسمك؟ 👋</div><input class="inp" type="text" id="f-name" placeholder="اكتب اسمك هنا..."></div>
+      <div class="err" id="e1">يرجى إدخال اسمك للمتابعة</div>
+      <div class="nav"><button class="btn-n" onclick="nx(1)">التالي ←</button></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="step" id="s2">
+      <div class="card"><div class="qn">السؤال ٢</div><div class="qt">ما جنسك؟</div>
+        <div class="choices" id="qg">
+          <label class="ch" onclick="pick(this,'qg')"><div class="dot"></div>ذكر</label>
+          <label class="ch" onclick="pick(this,'qg')"><div class="dot"></div>أنثى</label>
+          <label class="ch" onclick="pick(this,'qg')"><div class="dot"></div>أفضّل عدم الإفصاح</label>
+        </div>
+      </div>
+      <div class="err" id="e2">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(2)">→ السابق</button><button class="btn-n" onclick="nx(2)">التالي ←</button></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="step" id="s3">
+      <div class="card"><div class="qn">السؤال ٣</div><div class="qt">ما فئتك العمرية؟</div>
+        <div class="choices" id="qa">
+          <label class="ch" onclick="pick(this,'qa')"><div class="dot"></div>أقل من 18 سنة</label>
+          <label class="ch" onclick="pick(this,'qa')"><div class="dot"></div>18 – 24</label>
+          <label class="ch" onclick="pick(this,'qa')"><div class="dot"></div>25 – 34</label>
+          <label class="ch" onclick="pick(this,'qa')"><div class="dot"></div>35 – 44</label>
+          <label class="ch" onclick="pick(this,'qa')"><div class="dot"></div>45 وما فوق</label>
+        </div>
+      </div>
+      <div class="err" id="e3">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(3)">→ السابق</button><button class="btn-n" onclick="nx(3)">التالي ←</button></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="step" id="s4">
+      <div class="card"><div class="qn">السؤال ٤</div><div class="qt">من أين أنت؟ 🌍</div>
+        <div class="choices" id="qr">
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>السعودية</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>الإمارات</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>الكويت</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>قطر / البحرين / عُمان</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>مصر</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>المغرب / الجزائر / تونس</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>بلد عربي آخر</label>
+          <label class="ch" onclick="pick(this,'qr')"><div class="dot"></div>خارج العالم العربي</label>
+        </div>
+      </div>
+      <div class="err" id="e4">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(4)">→ السابق</button><button class="btn-n" onclick="nx(4)">التالي ←</button></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="step" id="s5">
+      <div class="card"><div class="qn">السؤال ٥</div><div class="qt">ما وضعك الوظيفي الحالي؟</div>
+        <div class="choices" id="qj">
+          <label class="ch" onclick="pick(this,'qj')"><div class="dot"></div>موظف في القطاع الخاص أو الحكومي</label>
+          <label class="ch" onclick="pick(this,'qj')"><div class="dot"></div>مصوّر / مبدع مستقل (فريلانسر)</label>
+          <label class="ch" onclick="pick(this,'qj')"><div class="dot"></div>صاحب مشروع أو عمل خاص</label>
+          <label class="ch" onclick="pick(this,'qj')"><div class="dot"></div>طالب</label>
+          <label class="ch" onclick="pick(this,'qj')"><div class="dot"></div>أبحث عن عمل</label>
+          <label class="ch" onclick="pick(this,'qj')"><div class="dot"></div>أخرى</label>
+        </div>
+      </div>
+      <div class="err" id="e5">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(5)">→ السابق</button><button class="btn-n" onclick="nx(5)">التالي ←</button></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="step" id="s6">
+      <div class="card"><div class="qn">السؤال ٦</div><div class="qt">ما متوسط دخلك الشهري؟</div>
+        <p class="qnote">بالريال السعودي — يساعدنا نقدم خيارات مناسبة لك</p>
+        <div class="choices" id="qi">
+          <label class="ch" onclick="pick(this,'qi')"><div class="dot"></div>طالب / لا دخل حالياً</label>
+          <label class="ch" onclick="pick(this,'qi')"><div class="dot"></div>أقل من 3,000 ريال</label>
+          <label class="ch" onclick="pick(this,'qi')"><div class="dot"></div>3,000 – 7,000 ريال</label>
+          <label class="ch" onclick="pick(this,'qi')"><div class="dot"></div>7,000 – 15,000 ريال</label>
+          <label class="ch" onclick="pick(this,'qi')"><div class="dot"></div>15,000 – 30,000 ريال</label>
+          <label class="ch" onclick="pick(this,'qi')"><div class="dot"></div>أكثر من 30,000 ريال</label>
+        </div>
+      </div>
+      <div class="err" id="e6">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(6)">→ السابق</button><button class="btn-n" onclick="nx(6)">التالي ←</button></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="step" id="s7">
+      <div class="card"><div class="qn">السؤال ٧</div><div class="qt">ما السبب الرئيسي الذي يجعلك تتابعني؟ 📲</div>
+        <div class="choices" id="qw">
+          <label class="ch" onclick="pick(this,'qw')"><div class="dot"></div>تعلّم أساسيات التصوير من الصفر</label>
+          <label class="ch" onclick="pick(this,'qw')"><div class="dot"></div>تطوير مهاراتي وأسلوبي التصويري</label>
+          <label class="ch" onclick="pick(this,'qw')"><div class="dot"></div>الإلهام والأفكار الإبداعية</label>
+          <label class="ch" onclick="pick(this,'qw')"><div class="dot"></div>تحويل التصوير إلى مصدر دخل</label>
+          <label class="ch" onclick="pick(this,'qw')"><div class="dot"></div>متابعة المعدات والتقنيات الجديدة</label>
+          <label class="ch" onclick="pick(this,'qw')"><div class="dot"></div>بناء حضوري على السوشيال ميديا كمصوّر</label>
+        </div>
+      </div>
+      <div class="err" id="e7">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(7)">→ السابق</button><button class="btn-n" onclick="nx(7)">التالي ←</button></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="step" id="s8">
+      <div class="card"><div class="qn">السؤال ٨</div><div class="qt">ما مستواك الحالي في التصوير؟</div>
+        <div class="choices" id="ql">
+          <label class="ch" onclick="pick(this,'ql')"><div class="dot"></div>مبتدئ — أول خطواتي في التصوير</label>
+          <label class="ch" onclick="pick(this,'ql')"><div class="dot"></div>متوسط — أعرف الأساسيات وأريد التطور</label>
+          <label class="ch" onclick="pick(this,'ql')"><div class="dot"></div>متقدم — أصوّر باحترافية وأطوّر أسلوبي</label>
+          <label class="ch" onclick="pick(this,'ql')"><div class="dot"></div>محترف — أعمل بالتصوير وأطور مشروعي</label>
+        </div>
+      </div>
+      <div class="err" id="e8">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(8)">→ السابق</button><button class="btn-n" onclick="nx(8)">التالي ←</button></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="step" id="s9">
+      <div class="card"><div class="qn">السؤال ٩</div><div class="qt">ما أكبر تحدٍّ تواجهه في التصوير الآن؟</div>
+        <p class="qnote">يمكنك اختيار أكثر من إجابة</p>
+        <div class="choices" id="qp">
+          <label class="ch" onclick="multi(this)"><div class="box"></div>ضبط الإعدادات (شاتر، أبرتشر، ISO)</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>التركيب والإطار (Composition)</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>التعامل مع الإضاءة الطبيعية والصناعية</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>المعالجة والتعديل (Lightroom / Photoshop)</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>بناء أسلوب تصويري خاص ومميز</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>تسويق أعمالي وإيجاد عملاء</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>اختيار المعدات المناسبة لميزانيتي</label>
+          <label class="ch" onclick="multi(this)"><div class="box"></div>الثقة بنفسي وتقديم أعمالي للآخرين</label>
+        </div>
+      </div>
+      <div class="err" id="e9">يرجى اختيار إجابة واحدة على الأقل</div>
+      <div class="nav"><button class="btn-b" onclick="bk(9)">→ السابق</button><button class="btn-n" onclick="nx(9)">التالي ←</button></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="step" id="s10">
+      <div class="card"><div class="qn">السؤال ١٠</div><div class="qt">ما الذي يوقفك عن الاستثمار في تطوير مهاراتك التصويرية؟</div>
+        <div class="choices" id="qo">
+          <label class="ch" onclick="pick(this,'qo')"><div class="dot"></div>السعر مرتفع أو لا يناسب ميزانيتي</label>
+          <label class="ch" onclick="pick(this,'qo')"><div class="dot"></div>لست متأكداً إن كان سيفيدني فعلاً</label>
+          <label class="ch" onclick="pick(this,'qo')"><div class="dot"></div>لا أملك وقتاً كافياً للتطبيق</label>
+          <label class="ch" onclick="pick(this,'qo')"><div class="dot"></div>جربت كورسات سابقاً ولم تحقق نتائج</label>
+          <label class="ch" onclick="pick(this,'qo')"><div class="dot"></div>أفضّل التعلم المجاني من يوتيوب وإنستغرام</label>
+          <label class="ch" onclick="pick(this,'qo')"><div class="dot"></div>أحتاج آراء ومراجعات قبل اتخاذ القرار</label>
+        </div>
+      </div>
+      <div class="err" id="e10">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(10)">→ السابق</button><button class="btn-n" onclick="nx(10)">التالي ←</button></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="step" id="s11">
+      <div class="card"><div class="qn">السؤال ١١</div><div class="qt">كم تكون مرتاحاً تدفع مقابل كورس يحل مشكلتك التصويرية؟</div>
+        <div class="choices" id="qbu">
+          <label class="ch" onclick="pick(this,'qbu')"><div class="dot"></div>أقل من 100 ريال</label>
+          <label class="ch" onclick="pick(this,'qbu')"><div class="dot"></div>100 – 300 ريال</label>
+          <label class="ch" onclick="pick(this,'qbu')"><div class="dot"></div>300 – 700 ريال</label>
+          <label class="ch" onclick="pick(this,'qbu')"><div class="dot"></div>700 – 1,500 ريال</label>
+          <label class="ch" onclick="pick(this,'qbu')"><div class="dot"></div>أكثر من 1,500 ريال إذا كانت القيمة تستحق</label>
+        </div>
+      </div>
+      <div class="err" id="e11">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(11)">→ السابق</button><button class="btn-n" onclick="nx(11)">التالي ←</button></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="step" id="s12">
+      <div class="card"><div class="qn">السؤال ١٢</div><div class="qt">ما الهدف الذي تريد تحقيقه من التصوير خلال السنة القادمة؟ 🎯</div>
+        <textarea class="inp" id="fg" rows="4" placeholder="مثال: أريد تحقيق دخل من التصوير، أو أصبح مصوّراً لحفلات الأعراس، أو أبني حساباً بـ 10K متابع..."></textarea>
+      </div>
+      <div class="err" id="e12">يرجى كتابة هدفك</div>
+      <div class="nav"><button class="btn-b" onclick="bk(12)">→ السابق</button><button class="btn-n" onclick="nx(12)">التالي ←</button></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="step" id="s13">
+      <div class="card"><div class="qn">السؤال ١٣</div><div class="qt">ما الذي تتمنى أن أقدمه لك أكثر في المستقبل؟ 💡</div>
+        <textarea class="inp" id="fw" rows="4" placeholder="مثال: سلسلة عن التصوير الليلي، مقارنات معدات، جلسات مباشرة، تحديات تصوير أسبوعية..."></textarea>
+      </div>
+      <div class="err" id="e13">يرجى كتابة إجابتك</div>
+      <div class="nav"><button class="btn-b" onclick="bk(13)">→ السابق</button><button class="btn-n" onclick="nx(13)">التالي ←</button></div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="step" id="s14">
+      <div class="card"><div class="qn">السؤال ١٤</div><div class="qt">هل أنت مستعد للانضمام لمكالمة قصيرة (15 دقيقة) مع فريقي لفهم احتياجاتك أكثر؟</div>
+        <p class="qnote">بعض المشاركين المختارين سيتلقون هدايا ومفاجآت إضافية 🎁</p>
+        <div class="choices" id="qc">
+          <label class="ch" onclick="pick(this,'qc')"><div class="dot"></div>نعم، يسعدني ذلك 🙌</label>
+          <label class="ch" onclick="pick(this,'qc')"><div class="dot"></div>ليس الآن، ربما لاحقاً</label>
+        </div>
+      </div>
+      <div class="err" id="e14">يرجى اختيار إجابة</div>
+      <div class="nav"><button class="btn-b" onclick="bk(14)">→ السابق</button><button class="btn-n" onclick="nx(14)">التالي ←</button></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="step" id="s15">
+      <div class="card"><div class="qn">السؤال ١٥ — الأخير 🎉</div><div class="qt">أين نرسل لك هديتك المجانية؟</div>
+        <label class="lbl">البريد الإلكتروني *</label>
+        <input class="inp" type="email" id="fe" placeholder="example@email.com">
+        <label class="lbl">رقم الجوال (واتساب)</label>
+        <input class="inp" type="tel" id="fp" placeholder="+966 5xx xxx xxx">
+        <label class="lbl">حسابك على إنستغرام</label>
+        <input class="inp" type="text" id="fi" placeholder="@username">
+        <p style="font-size:.77rem;color:var(--dim);margin-top:14px;">🔒 بياناتك محمية تماماً ولن تُشارك مع أي طرف ثالث</p>
+      </div>
+      <div class="err" id="e15">يرجى إدخال بريدك الإلكتروني الصحيح</div>
+      <div class="nav">
+        <button class="btn-b" onclick="bk(15)">→ السابق</button>
+        <button class="btn-n" id="sb" onclick="submitForm()">🎁 احصل على هديتك المجانية</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUCCESS -->
+<section class="success" id="ss">
+  <div class="burst">🎉</div>
+  <h2 class="s-title">شكراً <em id="sn"></em>!</h2>
+  <p class="s-sub">إجاباتك ثمينة جداً وستساعدنا نبني لك أفضل محتوى. دليلك المجاني جاهز الآن 👇</p>
+  <div class="guide">
+    <div class="g-icon">📖</div>
+    <div class="g-title">«دليل المصور الذكي»</div>
+    <div class="g-sub">دليل شامل يأخذك من أول ضغطة شاتر حتى بناء مشروع تصوير ناجح — بخطوات عملية قابلة للتطبيق فوراً.</div>
+    <div class="chs">
+      <div class="chl"><div class="cn">١</div>إتقان الإعدادات: تحكم كامل بكاميرتك</div>
+      <div class="chl"><div class="cn">٢</div>قواعد التركيب التي تحوّل الصورة العادية لاحترافية</div>
+      <div class="chl"><div class="cn">٣</div>الإضاءة الطبيعية: استخدمها كالمحترفين</div>
+      <div class="chl"><div class="cn">٤</div>أساسيات المعالجة: تعديل سريع ومؤثر</div>
+      <div class="chl"><div class="cn">٥</div>بناء أسلوبك الخاص وهويتك البصرية</div>
+      <div class="chl"><div class="cn">٦</div>تحويل شغفك إلى دخل: أولى خطوات الاحتراف</div>
+    </div>
+    <button class="btn-dl" id="dlb" onclick="dlGuide()">⬇️ تحميل الدليل المجاني الآن</button>
+  </div>
+  <p style="font-size:.77rem;color:var(--dim);margin-top:12px;">📩 تم إرسال نسخة أيضاً إلى بريدك الإلكتروني</p>
+</section>
+
+<footer><p>جميع الحقوق محفوظة · صُمِّمت هذه الصفحة لخدمة مجتمع التصوير العربي 📸</p></footer>
+
+<script>
+// ══════════════════════════════════════════
+// ⚙️  الإعداد الوحيد الذي تحتاج تغييره:
+//     بعد إنشاء Apps Script، الصق الرابط هنا
+// ══════════════════════════════════════════
+const SHEET_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+// مثال: "https://script.google.com/macros/s/AKfycbx.../exec"
+
+const T=15;
+const AN=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥'];
+let cur=1, D={};
+
+function upd(n){
+  document.getElementById('pf').style.width=((n-1)/T*100)+'%';
+  document.getElementById('pt').textContent=AN[n-1]+' من '+T;
+}
+function show(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  cur=n; upd(n);
+  document.getElementById('fs').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pick(el,id){
+  document.querySelectorAll('#'+id+' .ch').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); D[id]=el.textContent.trim();
+}
+function multi(el){ el.classList.toggle('on'); }
+function se(n,v){ const e=document.getElementById('e'+n); if(e) e.style.display=v?'block':'none'; }
+
+const REQ={2:'qg',3:'qa',4:'qr',5:'qj',6:'qi',7:'qw',8:'ql',10:'qo',11:'qbu',14:'qc'};
+
+function valid(n){
+  se(n,false);
+  if(n===1){ const v=document.getElementById('f-name').value.trim(); if(!v){se(1,true);return false;} D.name=v; return true; }
+  if(REQ[n]){ if(!document.querySelector('#'+REQ[n]+' .on')){se(n,true);return false;} return true; }
+  if(n===9){ if(!document.querySelector('#qp .on')){se(9,true);return false;} return true; }
+  if(n===12){ const v=document.getElementById('fg').value.trim(); if(!v){se(12,true);return false;} D.goal=v; return true; }
+  if(n===13){ const v=document.getElementById('fw').value.trim(); if(!v){se(13,true);return false;} D.wish=v; return true; }
+  return true;
+}
+function nx(n){ if(!valid(n))return; if(n<T) show(n+1); }
+function bk(n){ if(n>1) show(n-1); }
+
+function collectAll(){
+  D.name   = document.getElementById('f-name').value.trim();
+  D.email  = document.getElementById('fe').value.trim();
+  D.phone  = document.getElementById('fp').value.trim();
+  D.insta  = document.getElementById('fi').value.trim();
+  D.goal   = document.getElementById('fg').value.trim();
+  D.wish   = document.getElementById('fw').value.trim();
+  D.timestamp = new Date().toLocaleString('ar-SA');
+  // single selects
+  ['qg','qa','qr','qj','qi','qw','ql','qo','qbu','qc'].forEach(id=>{
+    const s=document.querySelector('#'+id+' .on'); if(s) D[id]=s.textContent.trim();
+  });
+  // multi select
+  D.qp = Array.from(document.querySelectorAll('#qp .on')).map(e=>e.textContent.trim()).join(' | ');
+}
+
+async function submitForm(){
+  se(15,false);
+  const em=document.getElementById('fe').value.trim();
+  if(!em||!em.includes('@')||!em.includes('.')){se(15,true);return;}
+
+  collectAll();
+
+  // Show spinner
+  document.getElementById('overlay').classList.add('show');
+  const btn=document.getElementById('sb');
+  btn.disabled=true;
+
+  try {
+    // Send to Google Sheets via Apps Script
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(D)
+    });
+  } catch(err) {
+    // no-cors won't throw on success, any real error we still show success
+    console.warn('fetch note:', err);
+  }
+
+  // Hide spinner & show success
+  setTimeout(()=>{
+    document.getElementById('overlay').classList.remove('show');
+    document.querySelector('.hero').style.display='none';
+    document.querySelector('.survey').style.display='none';
+    const sc=document.getElementById('ss');
+    document.getElementById('sn').textContent=D.name||'صديقي';
+    sc.classList.add('show');
+    sc.scrollIntoView({behavior:'smooth'});
+  }, 1200);
+}
+
+function dlGuide(){
+  const b=document.getElementById('dlb');
+  b.classList.add('done');
+  b.textContent='⏳ جاري التحميل...';
+  // ← ضع رابط PDF الدليل هنا:
+  // window.open('YOUR_PDF_LINK_HERE','_blank');
+  setTimeout(()=>b.textContent='✅ تم! تحقق من مجلد التنزيلات',1500);
+}
+
+upd(1);
+</script>
+</body>
+</html>
